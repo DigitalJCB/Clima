@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Clima</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="contenedor">
+        <!-- Elementos de animación -->
+        <div class="estrellas"></div>
+        <div class="nubes">
+            <div class="nube nube-1"></div>
+            <div class="nube nube-2"></div>
+            <div class="nube nube-3"></div>
+        </div>
+        <div class="rayos-sol"></div>
+
+        <!-- Contenido principal -->
+        <main class="clima-card">
+            <h1 class="ubicacion" id="ubicacion">Cargando ubicación...</h1>
+
+            <!-- Búsqueda manual (oculta por defecto) -->
+            <div class="busqueda" id="busqueda" style="display: none;">
+                <input type="text" id="input-ciudad" placeholder="Escribe tu ciudad...">
+                <button id="btn-buscar">Buscar</button>
+            </div>
+
+            <div class="datos-clima" id="datos-clima">
+                <div class="dato principal">
+                    <div class="valor-container">
+                        <span class="valor" id="temperatura">--</span>
+                        <span class="unidad">°C</span>
+                    </div>
+                    <span class="etiqueta">Temperatura</span>
+                </div>
+
+                <div class="datos-secundarios">
+                    <div class="dato">
+                        <div class="valor-container">
+                            <span class="valor" id="sensacion">--</span>
+                            <span class="unidad">°C</span>
+                        </div>
+                        <span class="etiqueta">Sensación térmica</span>
+                    </div>
+
+                    <div class="dato">
+                        <div class="valor-container">
+                            <span class="valor" id="humedad">--</span>
+                            <span class="unidad">%</span>
+                        </div>
+                        <span class="etiqueta">Humedad</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="mensaje-error" id="error" style="display: none;"></p>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

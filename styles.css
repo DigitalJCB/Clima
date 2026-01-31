@@ -1,0 +1,418 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    transition: background 1.5s ease;
+}
+
+.contenedor {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/*  TEMAS */
+
+/* Tema Día */
+body.tema-dia {
+    background: linear-gradient(135deg, #87CEEB 0%, #E0F4FF 50%, #FFF9E6 100%);
+}
+
+body.tema-dia .clima-card {
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 8px 32px rgba(135, 206, 235, 0.3);
+}
+
+/* Tema Tarde */
+body.tema-tarde {
+    background: linear-gradient(135deg, #FF9966 0%, #FF6B6B 40%, #C06C84 100%);
+}
+
+body.tema-tarde .clima-card {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 32px rgba(255, 107, 107, 0.25);
+}
+
+/* Tema Noche */
+body.tema-noche {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+body.tema-noche .clima-card {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    color: #e8e8e8;
+}
+
+body.tema-noche .etiqueta {
+    color: #a0a0a0;
+}
+
+/*  CARD DEL CLIMA */
+
+.clima-card {
+    padding: 2.5rem 3rem;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    transition: all 1s ease;
+    min-width: 320px;
+}
+
+.ubicacion {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    color: inherit;
+}
+
+/*  DATOS DEL CLIMA */
+
+.datos-clima {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.dato {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dato.principal {
+    flex-direction: column;
+}
+
+.dato.principal .valor-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.dato.principal .valor {
+    font-size: 4.5rem;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.dato.principal .unidad {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-top: 0.5rem;
+    margin-left: 0.2rem;
+}
+
+.datos-secundarios {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+}
+
+.datos-secundarios .valor-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.datos-secundarios .valor {
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.datos-secundarios .unidad {
+    font-size: 0.9rem;
+    margin-top: 0.15rem;
+    margin-left: 0.1rem;
+}
+
+.etiqueta {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* BÚSQUEDA MANUAL */
+
+.busqueda {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+}
+
+.busqueda input {
+    padding: 0.6rem 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.busqueda input:focus {
+    border-color: #87CEEB;
+}
+
+.busqueda button {
+    padding: 0.6rem 1.2rem;
+    background: #4a90a4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.busqueda button:hover {
+    background: #3a7a94;
+}
+
+body.tema-noche .busqueda input {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #e8e8e8;
+}
+
+body.tema-noche .busqueda button {
+    background: #3a5a80;
+}
+
+/*  ERROR */
+
+.mensaje-error {
+    color: #e74c3c;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+body.tema-noche .mensaje-error {
+    color: #ff6b6b;
+}
+
+/*  ANIMACIONES - ESTRELLAS */
+
+.estrellas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+body.tema-noche .estrellas {
+    opacity: 1;
+}
+
+.estrellas::before,
+.estrellas::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 230px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 300px 150px, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 370px 50px, #fff, transparent),
+        radial-gradient(2px 2px at 450px 180px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 520px 90px, #fff, transparent),
+        radial-gradient(2px 2px at 600px 130px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 680px 200px, #fff, transparent),
+        radial-gradient(2px 2px at 750px 60px, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 100px 250px, #fff, transparent),
+        radial-gradient(2px 2px at 200px 300px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 350px 280px, #fff, transparent),
+        radial-gradient(2px 2px at 500px 320px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 650px 350px, #fff, transparent);
+    background-repeat: repeat;
+    background-size: 800px 400px;
+    animation: parpadeoEstrellas 4s ease-in-out infinite;
+}
+
+.estrellas::after {
+    background-position: 50% 50%;
+    animation-delay: 2s;
+}
+
+@keyframes parpadeoEstrellas {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/*  ANIMACIONES - NUBES */
+
+.nubes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+body.tema-tarde .nubes {
+    opacity: 1;
+}
+
+.nube {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50px;
+    filter: blur(2px);
+}
+
+.nube::before,
+.nube::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.nube-1 {
+    width: 120px;
+    height: 40px;
+    top: 15%;
+    left: -150px;
+    animation: flotarNube 25s linear infinite;
+}
+
+.nube-1::before {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 20px;
+}
+
+.nube-1::after {
+    width: 35px;
+    height: 35px;
+    top: -15px;
+    left: 60px;
+}
+
+.nube-2 {
+    width: 100px;
+    height: 35px;
+    top: 35%;
+    left: -120px;
+    animation: flotarNube 30s linear infinite;
+    animation-delay: 8s;
+}
+
+.nube-2::before {
+    width: 40px;
+    height: 40px;
+    top: -20px;
+    left: 15px;
+}
+
+.nube-2::after {
+    width: 30px;
+    height: 30px;
+    top: -12px;
+    left: 50px;
+}
+
+.nube-3 {
+    width: 80px;
+    height: 30px;
+    top: 60%;
+    left: -100px;
+    animation: flotarNube 35s linear infinite;
+    animation-delay: 15s;
+}
+
+.nube-3::before {
+    width: 35px;
+    height: 35px;
+    top: -18px;
+    left: 10px;
+}
+
+.nube-3::after {
+    width: 25px;
+    height: 25px;
+    top: -10px;
+    left: 40px;
+}
+
+@keyframes flotarNube {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(100vw + 200px)); }
+}
+
+/*  ANIMACIONES - RAYOS DE SOL */
+
+.rayos-sol {
+    position: fixed;
+    top: -50%;
+    right: -30%;
+    width: 600px;
+    height: 600px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    background: radial-gradient(circle, rgba(255, 236, 179, 0.3) 0%, transparent 70%);
+    animation: brilloSol 6s ease-in-out infinite;
+}
+
+body.tema-dia .rayos-sol {
+    opacity: 1;
+}
+
+@keyframes brilloSol {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/*  RESPONSIVE */
+
+@media (max-width: 480px) {
+    .clima-card {
+        padding: 2rem 1.5rem;
+        min-width: 280px;
+        margin: 1rem;
+    }
+
+    .dato.principal .valor {
+        font-size: 3.5rem;
+    }
+
+    .datos-secundarios {
+        gap: 2rem;
+    }
+
+    .datos-secundarios .valor {
+        font-size: 1.5rem;
+    }
+}
