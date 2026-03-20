@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>El Clima</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="contenedor">
-        <!-- Elementos de animación -->
         <div class="estrellas"></div>
         <div class="nubes">
             <div class="nube nube-1"></div>
@@ -17,46 +19,71 @@
         </div>
         <div class="rayos-sol"></div>
 
-        <!-- Contenido principal -->
         <main class="clima-card">
-            <h1 class="ubicacion" id="ubicacion">Cargando ubicación...</h1>
+            <div class="clima-icono">
+                <span class="icono-clima" id="icono-clima">🌤️</span>
+            </div>
+            
+            <h1 class="ubicacion" id="ubicacion">
+                <span class="ubicacion-icono">📍</span>
+                <span id="ciudad-texto">Cargando ubicación...</span>
+            </h1>
+            <p class="pais" id="pais-texto"></p>
 
-            <!-- Búsqueda manual (oculta por defecto) -->
-            <div class="busqueda" id="busqueda" style="display: none;">
-                <input type="text" id="input-ciudad" placeholder="Escribe tu ciudad...">
-                <button id="btn-buscar">Buscar</button>
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <span>Cargando...</span>
             </div>
 
-            <div class="datos-clima" id="datos-clima">
-                <div class="dato principal">
-                    <div class="valor-container">
-                        <span class="valor" id="temperatura">--</span>
-                        <span class="unidad">°C</span>
-                    </div>
-                    <span class="etiqueta">Temperatura</span>
+            <div class="temperatura-principal" id="datos-clima">
+                <div class="temperatura-valor" id="temperatura">--</div>
+                <p class="condicion" id="condicion">Obteniendo datos...</p>
+            </div>
+
+            <div class="datos-grid">
+                <div class="dato-card">
+                    <div class="dato-icono">🌡️</div>
+                    <div class="dato-valor"><span id="sensacion">--</span><span class="unidad">°</span></div>
+                    <div class="dato-label">Sensación</div>
                 </div>
-
-                <div class="datos-secundarios">
-                    <div class="dato">
-                        <div class="valor-container">
-                            <span class="valor" id="sensacion">--</span>
-                            <span class="unidad">°C</span>
-                        </div>
-                        <span class="etiqueta">Sensación térmica</span>
-                    </div>
-
-                    <div class="dato">
-                        <div class="valor-container">
-                            <span class="valor" id="humedad">--</span>
-                            <span class="unidad">%</span>
-                        </div>
-                        <span class="etiqueta">Humedad</span>
-                    </div>
+                <div class="dato-card">
+                    <div class="dato-icono">💧</div>
+                    <div class="dato-valor"><span id="humedad">--</span><span class="unidad">%</span></div>
+                    <div class="dato-label">Humedad</div>
+                </div>
+                <div class="dato-card">
+                    <div class="dato-icono">💨</div>
+                    <div class="dato-valor"><span id="viento">--</span><span class="unidad">km/h</span></div>
+                    <div class="dato-label">Viento</div>
                 </div>
             </div>
 
-            <p class="mensaje-error" id="error" style="display: none;"></p>
+            <div class="busqueda-container">
+                <div class="busqueda-wrapper">
+                    <input 
+                        type="text" 
+                        id="input-ciudad" 
+                        class="busqueda-input" 
+                        placeholder="Buscar otra ciudad..."
+                        autocomplete="off"
+                    >
+                    <button class="boton-buscar" id="btn-buscar" aria-label="Buscar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.3-4.3"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="resultados-busqueda" id="resultados-busqueda"></div>
+            </div>
+
+            <p class="mensaje-error" id="error"></p>
         </main>
+        
+        <footer class="footer">
+            Datos proporcionados por Open-Meteo y LocationIQ
+        </footer>
     </div>
 
     <script src="app.js"></script>
